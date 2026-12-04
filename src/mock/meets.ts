@@ -5,7 +5,7 @@ import { MeetLog } from '../types';
 export const MOCK_MEETS: MeetLog[] = [
   {
     id: 'meet_4',
-    mentorId: 'mentor_tanmay',
+    mentorId: 'mentor_abc',
     date: '2026-11-04',
     selfieUrl: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=400&q=80',
     summary: 'Mid-semester review. Discussed upcoming quiz prep, lab coursework submissions, and academic pressure management.',
@@ -20,7 +20,7 @@ export const MOCK_MEETS: MeetLog[] = [
   },
   {
     id: 'meet_3',
-    mentorId: 'mentor_tanmay',
+    mentorId: 'mentor_abc',
     date: '2026-10-18',
     selfieUrl: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=400&q=80',
     summary: 'Academic guidance and branch orientation session at the central library cafeteria. Discussed department electives.',
@@ -34,7 +34,7 @@ export const MOCK_MEETS: MeetLog[] = [
   },
   {
     id: 'meet_2',
-    mentorId: 'mentor_tanmay',
+    mentorId: 'mentor_abc',
     date: '2026-09-24',
     selfieUrl: 'https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=400&q=80',
     summary: 'Campus life check-in. Took a stroll around the SAC ground and answered doubts regarding institute clubs and sports facilities.',
@@ -47,7 +47,7 @@ export const MOCK_MEETS: MeetLog[] = [
   },
   {
     id: 'meet_1',
-    mentorId: 'mentor_tanmay',
+    mentorId: 'mentor_abc',
     date: '2026-09-05',
     selfieUrl: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=400&q=80',
     summary: 'First introductory meet! Broke the ice, exchanged contact info, shared tips for freshers, and discussed academic schedules.',

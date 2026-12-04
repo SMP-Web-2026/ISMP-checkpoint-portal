@@ -12,9 +12,9 @@ export interface MentorRosterItem {
 // Realistic mock cohort of mentors for SMPC evaluation
 export const MOCK_MENTORS_ROSTER: MentorRosterItem[] = [
   {
-    id: 'mentor_tanmay',
-    name: 'Tanmay Sonkar',
-    email: 'tanmay@smp.college.edu',
+    id: 'mentor_abc',
+    name: 'Mentor ABC',
+    email: 'mentor@iitb.ac.in',
     department: 'Computer Science',
     menteeCount: 6,
     completedMeets: 4,
@@ -24,7 +24,7 @@ export const MOCK_MENTORS_ROSTER: MentorRosterItem[] = [
   {
     id: 'mentor_aarav',
     name: 'Aarav Mehta',
-    email: 'aarav.m@smp.college.edu',
+    email: 'aarav.m@iitb.ac.in',
     department: 'Electrical Engineering',
     menteeCount: 12,
     completedMeets: 6,
@@ -34,7 +34,7 @@ export const MOCK_MENTORS_ROSTER: MentorRosterItem[] = [
   {
     id: 'mentor_riya',
     name: 'Riya Sengupta',
-    email: 'riya.s@smp.college.edu',
+    email: 'riya.s@iitb.ac.in',
     department: 'Mechanical Engineering',
     menteeCount: 12,
     completedMeets: 2,
@@ -44,7 +44,7 @@ export const MOCK_MENTORS_ROSTER: MentorRosterItem[] = [
   {
     id: 'mentor_sid',
     name: 'Siddharth Joshi',
-    email: 'sid.j@smp.college.edu',
+    email: 'sid.j@iitb.ac.in',
     department: 'Chemical Engineering',
     menteeCount: 6,
     completedMeets: 5,
@@ -54,7 +54,7 @@ export const MOCK_MENTORS_ROSTER: MentorRosterItem[] = [
   {
     id: 'mentor_pooja',
     name: 'Pooja Nair',
-    email: 'pooja.n@smp.college.edu',
+    email: 'pooja.n@iitb.ac.in',
     department: 'Civil Engineering',
     menteeCount: 12,
     completedMeets: 3,
@@ -64,7 +64,7 @@ export const MOCK_MENTORS_ROSTER: MentorRosterItem[] = [
   {
     id: 'mentor_kunal',
     name: 'Kunal Deshmukh',
-    email: 'kunal.d@smp.college.edu',
+    email: 'kunal.d@iitb.ac.in',
     department: 'Metallurgical Engineering',
     menteeCount: 6,
     completedMeets: 1,
@@ -74,7 +74,7 @@ export const MOCK_MENTORS_ROSTER: MentorRosterItem[] = [
   {
     id: 'mentor_ananya',
     name: 'Ananya Roy',
-    email: 'ananya.r@smp.college.edu',
+    email: 'ananya.r@iitb.ac.in',
     department: 'Computer Science',
     menteeCount: 12,
     completedMeets: 6,

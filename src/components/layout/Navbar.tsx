@@ -27,10 +27,10 @@ export const Navbar: React.FC = () => {
           </div>
 
           <div className="flex flex-col min-w-0 justify-center">
-            <span className="text-base sm:text-lg font-bold tracking-tight text-white leading-tight whitespace-nowrap group-hover:text-amber-200 transition-colors">
+            <span className="text-sm sm:text-lg font-bold tracking-tight text-white leading-tight truncate group-hover:text-amber-200 transition-colors">
               ISMP Checkpoint Portal
             </span>
-            <span className="text-[11px] sm:text-xs text-amber-200/80 font-medium whitespace-nowrap">
+            <span className="text-[10px] sm:text-xs text-amber-200/80 font-medium truncate">
               Student Mentor Program
             </span>
           </div>
@@ -39,11 +39,11 @@ export const Navbar: React.FC = () => {
         {/* Right: Logged-in User Identity & Logout Button */}
         {currentUser ? (
           <div className="flex items-center gap-3 sm:gap-4 flex-shrink-0">
-            <div className="flex items-center gap-2 pl-2 sm:pl-3 border-l border-white/15">
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-xs font-semibold text-amber-300">
+            <div className="hidden sm:flex items-center gap-2 pl-3 border-l border-white/15">
+              <div className="w-8 h-8 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-xs font-semibold text-amber-300">
                 {currentUser.role === 'smpc_admin' ? 'A' : 'M'}
               </div>
-              <div className="hidden sm:flex flex-col text-left leading-tight">
+              <div className="flex flex-col text-left leading-tight">
                 <span className="font-semibold text-xs text-slate-100">{currentUser.name}</span>
                 <span className="text-[10px] text-amber-200 capitalize font-medium">
                   {currentUser.role === 'smpc_admin' ? 'SMPC Coordinator' : 'ISMP Mentor'}

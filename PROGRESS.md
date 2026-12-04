@@ -1,5 +1,5 @@
 # ISMP Checkpoint Portal: Handoff & Progress Guide
-**Current Status as of November 17, 2026**
+**Current Status as of December 4, 2026**
 *To be read alongside `AGENTS.md` when continuing development in Codex, Antigravity, or any agent environment.*
 
 ---
@@ -59,6 +59,13 @@
    - Displays AI detection confidence score (e.g. `88% AI Score` / `⚠️ AI Flagged`).
    - Human review actions: `✓ Reviewed: Not AI` and `⚠️ Reviewed: Confirmed Flag`.
    - Fullscreen photo zoom lightbox modal on selfie click.
+7. **Post-Stage 1 Enhancements:**
+   - Extracted `src/components/MeetEditModal.tsx`: Full overlay modal on Mentor Dashboard to view/edit summary, attendance checkboxes, per-mentee notes, and replace selfie photo.
+   - Clamped dashboard card summaries (`line-clamp-3`) for uniform card heights.
+
+### Stage 2: Preview Deployment (Complete)
+- Deployed live preview on **Cloudflare Workers & Pages** (`*.workers.dev`).
+- Fixed mobile navbar title/avatar overlap (`hidden sm:flex` on user badge, `truncate` on title in `src/components/layout/Navbar.tsx`).
 
 ---
 
@@ -93,6 +100,7 @@ src/
     ├── NewMeetLogPage.tsx
     ├── AdminDashboardPage.tsx
     └── MentorDetailPage.tsx
+    └── components/MeetEditModal.tsx # Full meet view/edit overlay modal
 ```
 
 ---

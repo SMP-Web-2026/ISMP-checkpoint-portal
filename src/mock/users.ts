@@ -3,15 +3,15 @@ import { User } from '../types';
 // Hardcoded demo users for Stage 1 mock data strictly matching target data model
 export const MOCK_USERS: User[] = [
   {
-    id: 'mentor_tanmay',
-    name: 'Tanmay Sonkar',
-    email: 'tanmay@smp.college.edu',
+    id: 'mentor_abc',
+    name: 'Mentor ABC',
+    email: 'mentor@iitb.ac.in',
     role: 'mentor',
   },
   {
-    id: 'smpc_coordinator',
-    name: 'Arnav Oza (SMPC)',
-    email: 'smpc@smp.college.edu',
+    id: 'smpc_admin',
+    name: 'Admin XYZ (SMPC)',
+    email: 'smpc@iitb.ac.in',
     role: 'smpc_admin',
   },
 ];

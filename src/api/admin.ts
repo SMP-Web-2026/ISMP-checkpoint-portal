@@ -54,7 +54,7 @@ export const adminApi = {
       mentor: mentorInfo || {
         id: mentorId,
         name: 'Unknown Mentor',
-        email: `${mentorId}@smp.college.edu`,
+        email: `${mentorId}@iitb.ac.in`,
         department: 'Engineering',
         menteeCount: 6,
         completedMeets: mentorMeets.length,
