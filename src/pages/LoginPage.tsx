@@ -104,10 +104,10 @@ export const LoginPage: React.FC = () => {
             >
               <div>
                 <div className="text-xs font-bold text-smp-navy group-hover:text-smp-navy-hover">
-                  Tanmay Sonkar (ISMP Mentor)
+                  Mentor ABC (ISMP Mentor)
                 </div>
                 <div className="text-[11px] text-smp-muted">
-                  tanmay@smp.college.edu &bull; Role: Mentor
+                  mentor@iitb.ac.in &bull; Role: Mentor
                 </div>
               </div>
               <span className="text-xs text-smp-navy font-bold">&rarr;</span>
@@ -121,10 +121,10 @@ export const LoginPage: React.FC = () => {
             >
               <div>
                 <div className="text-xs font-bold text-smp-navy group-hover:text-smp-navy-hover">
-                  Arnav Oza (SMPC Coordinator)
+                  Admin XYZ (SMPC Coordinator)
                 </div>
                 <div className="text-[11px] text-smp-muted">
-                  smpc@smp.college.edu &bull; Role: SMPC Admin
+                  smpc@iitb.ac.in &bull; Role: SMPC Admin
                 </div>
               </div>
               <span className="text-xs text-smp-navy font-bold">&rarr;</span>

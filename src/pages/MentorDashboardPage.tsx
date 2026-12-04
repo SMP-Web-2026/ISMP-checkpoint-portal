@@ -2,7 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { mentorApi, MentorDashboardData, MentorSafeMeetLog } from '../api/mentor';
-import { meetsApi } from '../api/meets';
+import { meetsApi, CreateMeetInput } from '../api/meets';
+import { MeetEditModal } from '../components/MeetEditModal';
 
 function formatDate(isoDate: string): string {
   try {
@@ -25,10 +26,11 @@ export const MentorDashboardPage: React.FC = () => {
   // Lightbox / Detail preview state
   const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
 
-  // Edit Meet Modal State
-  const [editingMeet, setEditingMeet] = useState<MentorSafeMeetLog | null>(null);
-  const [editSummary, setEditSummary] = useState<string>('');
-  const [savingEdit, setSavingEdit] = useState<boolean>(false);
+  // Edit Meet Modal State (holds both the meet and its display number)
+  const [editingMeet, setEditingMeet] = useState<{
+    meet: MentorSafeMeetLog;
+    meetNumber: number;
+  } | null>(null);
 
   // Notification state
   const [toast, setToast] = useState<string | null>(null);
@@ -61,22 +63,9 @@ export const MentorDashboardPage: React.FC = () => {
     loadDashboard();
   };
 
-  // Open Edit Modal
-  const openEditModal = (meet: MentorSafeMeetLog) => {
-    setEditingMeet(meet);
-    setEditSummary(meet.summary);
-  };
-
-  // Save Edit
-  const handleSaveEdit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!editingMeet || !editSummary.trim()) return;
-
-    setSavingEdit(true);
-    await meetsApi.updateMeetLog(editingMeet.id, {
-      summary: editSummary.trim(),
-    });
-    setSavingEdit(false);
+  // Save Full Meet Edit
+  const handleSaveEdit = async (meetId: string, updates: Partial<CreateMeetInput>) => {
+    await meetsApi.updateMeetLog(meetId, updates);
     setEditingMeet(null);
     showToast('Meet details updated successfully.');
     loadDashboard();
@@ -230,7 +219,8 @@ export const MentorDashboardPage: React.FC = () => {
               return (
                 <div
                   key={meet.id}
-                  className="bg-smp-card p-4 sm:p-5 rounded-2xl border border-smp-border shadow-xs transition-all"
+                  onClick={() => setEditingMeet({ meet, meetNumber })}
+                  className="bg-smp-card p-4 sm:p-5 rounded-2xl border border-smp-border shadow-xs hover:border-amber-300 transition-all cursor-pointer"
                 >
                   <div className="flex items-start justify-between gap-3 mb-2.5">
                     <div className="flex items-center gap-2.5">
@@ -250,7 +240,10 @@ export const MentorDashboardPage: React.FC = () => {
                     {/* Selfie proof with click-to-zoom */}
                     {meet.selfieUrl && (
                       <div
-                        onClick={() => setSelectedPhoto(meet.selfieUrl)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedPhoto(meet.selfieUrl);
+                        }}
                         className="relative group flex-shrink-0 cursor-pointer"
                         title="Click to view full photo"
                       >
@@ -266,8 +259,8 @@ export const MentorDashboardPage: React.FC = () => {
                     )}
                   </div>
 
-                  {/* Summary */}
-                  <p className="text-xs sm:text-sm text-smp-text leading-relaxed mb-3 bg-amber-50/20 p-3 rounded-xl border border-amber-100">
+                  {/* Summary (clamped to 3 lines for uniform card height) */}
+                  <p className="text-xs sm:text-sm text-smp-text leading-relaxed mb-3 bg-amber-50/20 p-3 rounded-xl border border-amber-100 line-clamp-3">
                     {meet.summary}
                   </p>
 
@@ -297,16 +290,24 @@ export const MentorDashboardPage: React.FC = () => {
                     </div>
                   )}
 
-                  {/* Meet Controls: Edit & Delete */}
+                  {/* Meet Controls: View/Edit & Delete */}
                   <div className="pt-2 flex items-center justify-end gap-2 text-xs">
                     <button
-                      onClick={() => openEditModal(meet)}
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setEditingMeet({ meet, meetNumber });
+                      }}
                       className="px-2.5 py-1 rounded-lg bg-amber-50 text-smp-brown hover:bg-amber-100 border border-amber-200 font-semibold transition-colors cursor-pointer"
                     >
-                      ✏️ Edit Summary
+                      ✏️ View / Edit Meet
                     </button>
                     <button
-                      onClick={() => handleDeleteMeet(meet.id, meetNumber)}
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleDeleteMeet(meet.id, meetNumber);
+                      }}
                       className="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 font-semibold transition-colors cursor-pointer"
                     >
                       🗑️ Delete Meet
@@ -319,45 +320,15 @@ export const MentorDashboardPage: React.FC = () => {
         )}
       </div>
 
-      {/* Edit Meet Modal */}
+      {/* Full Meet Detail & Edit Modal */}
       {editingMeet && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4 backdrop-blur-2xs">
-          <div className="bg-smp-card w-full max-w-lg p-6 rounded-3xl border border-smp-border shadow-xl">
-            <h3 className="text-base font-bold text-smp-navy mb-1">
-              Edit Meet Summary
-            </h3>
-            <p className="text-xs text-smp-muted mb-4">
-              Update the notes or discussion topics for this session.
-            </p>
-
-            <form onSubmit={handleSaveEdit} className="space-y-4">
-              <textarea
-                rows={4}
-                value={editSummary}
-                onChange={(e) => setEditSummary(e.target.value)}
-                className="w-full p-3 rounded-xl border border-smp-border bg-white text-xs sm:text-sm text-smp-text focus:outline-none focus:ring-2 focus:ring-smp-navy leading-relaxed"
-                required
-              />
-
-              <div className="flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setEditingMeet(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-smp-muted hover:text-smp-text"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={savingEdit || !editSummary.trim()}
-                  className="px-5 py-2 rounded-xl bg-smp-navy hover:bg-smp-navy-hover text-white text-xs font-semibold transition-all shadow-xs disabled:opacity-50"
-                >
-                  {savingEdit ? 'Saving...' : 'Save Changes'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+        <MeetEditModal
+          meet={editingMeet.meet}
+          meetNumber={editingMeet.meetNumber}
+          mentees={mentees}
+          onClose={() => setEditingMeet(null)}
+          onSave={handleSaveEdit}
+        />
       )}
 
       {/* Lightbox Photo Preview Modal */}
